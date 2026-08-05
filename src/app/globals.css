@@ -263,6 +263,14 @@ body {
   background: linear-gradient(180deg, transparent 65%, var(--color-noir) 100%);
 }
 
+.nav-booking {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-noir), var(--color-noir)) padding-box,
+    linear-gradient(90deg, var(--color-or), var(--color-or-clair), var(--color-violet)) border-box;
+  box-shadow: 0 0 18px rgba(31, 217, 250, 0.16), 0 0 22px rgba(209, 32, 251, 0.12);
+}
+
 .hero-kicker {
   border: 1px solid rgba(31, 217, 250, 0.48);
   background: rgba(9, 14, 51, 0.62);

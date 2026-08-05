@@ -1,20 +1,21 @@
 import Image from "next/image";
 import Button from "./ui/Button";
 import {
-  MapPinIcon,
+  EiffelIcon,
   MicIcon,
   PlayIcon,
-  SparkleIcon,
+  WaveformIcon,
   StarIcon,
   UsersIcon,
   MusicIcon,
+  ArrowRightIcon,
 } from "./ui/icons";
 import { HERO } from "@/lib/data";
 
 const heroFeatures = [
   { label: "Karaoké\nhaute qualité", icon: MicIcon },
   { label: "Ambiance\nVIP", icon: StarIcon },
-  { label: "Tour\nde Paris", icon: MapPinIcon },
+  { label: "Tour\nde Paris", icon: EiffelIcon },
   { label: "Jusqu'à\n6 personnes", icon: UsersIcon },
 ];
 
@@ -22,7 +23,7 @@ export default function Hero() {
   return (
     <section
       id="accueil"
-      className="hero-shell relative isolate flex min-h-[760px] flex-col justify-between overflow-hidden pt-28 sm:min-h-[850px] lg:min-h-screen lg:pt-24"
+      className="hero-shell relative isolate flex min-h-[760px] flex-col justify-between overflow-hidden pt-28 sm:min-h-[850px] lg:min-h-screen lg:pt-28"
     >
       <div className="absolute inset-0 -z-20 bg-noir" />
       <div className="hero-atmosphere absolute inset-0 -z-10" aria-hidden="true" />
@@ -34,21 +35,21 @@ export default function Hero() {
           fill
           priority
           sizes="(min-width: 1024px) 72vw, 100vw"
-          className="object-cover object-[62%_center] lg:object-[center_center]"
+          className="object-cover object-[66%_center] lg:object-[center_center]"
         />
       </div>
       <div className="hero-image-fade absolute inset-0 -z-10" aria-hidden="true" />
       <div className="hero-bottom-fade absolute inset-0 -z-10" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-10 px-6 pb-20 sm:px-8 lg:flex-row lg:items-center lg:gap-6 lg:px-12 lg:pb-24">
+      <div className="relative z-10 mx-auto flex w-full max-w-none flex-col gap-10 px-6 pb-20 sm:px-8 lg:flex-row lg:items-center lg:gap-6 lg:px-16 lg:pb-24">
         <div className="flex w-full max-w-2xl flex-col items-start lg:w-[54%]">
           <span className="hero-kicker animate-rise inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-blanc sm:text-xs">
-            <SparkleIcon className="h-4 w-4 text-or" aria-hidden="true" />
+            <WaveformIcon className="h-4 w-4 text-or" aria-hidden="true" />
             {HERO.kicker}
           </span>
 
           <h1
-            className="animate-rise mt-7 max-w-[760px] font-heading text-[2.7rem] font-black leading-[1.02] tracking-[-0.055em] text-blanc sm:text-6xl lg:text-[clamp(3.5rem,5.2vw,5.15rem)]"
+            className="animate-rise mt-7 max-w-[760px] font-sans text-[2.7rem] font-extrabold leading-[1.03] tracking-[-0.06em] text-blanc sm:text-6xl lg:text-[clamp(3.5rem,5vw,5rem)]"
             style={{ animationDelay: "0.08s" }}
           >
             <span className="block">{HERO.titleLine1}</span>
@@ -93,6 +94,7 @@ export default function Hero() {
               <Button
                 href="#concept"
                 icon={<MusicIcon className="h-5 w-5" aria-hidden="true" />}
+                trailingIcon={<ArrowRightIcon className="h-5 w-5" aria-hidden="true" />}
                 className="!px-7 !py-4 !text-sm sm:!px-9 sm:!text-base"
               >
                 Découvrir le concept

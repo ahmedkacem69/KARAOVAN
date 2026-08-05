@@ -21,6 +21,7 @@ export default function Button({
   className = "",
   external = false,
   icon,
+  trailingIcon,
   onClick,
 }: {
   href: string;
@@ -29,6 +30,7 @@ export default function Button({
   className?: string;
   external?: boolean;
   icon?: ReactNode;
+  trailingIcon?: ReactNode;
   onClick?: () => void;
 }) {
   return (
@@ -41,6 +43,7 @@ export default function Button({
     >
       {icon}
       {children}
+      {trailingIcon}
     </Link>
   );
 }

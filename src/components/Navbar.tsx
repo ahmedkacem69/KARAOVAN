@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import Container from "./ui/Container";
 import Button from "./ui/Button";
 import Logo from "./ui/Logo";
-import { CloseIcon, MenuIcon, WhatsAppIcon } from "./ui/icons";
+import { CalendarIcon, CloseIcon, MenuIcon, WhatsAppIcon } from "./ui/icons";
 import { NAV_LINKS, SITE, whatsappLink } from "@/lib/data";
 
 export default function Navbar() {
@@ -33,7 +33,7 @@ export default function Navbar() {
         scrolled ? "border-or/20 bg-noir/75 py-2.5 shadow-[0_10px_40px_rgba(5,6,26,0.28)] backdrop-blur-xl" : "border-blanc/10 bg-noir/20 py-3.5 backdrop-blur-md"
       }`}
     >
-      <Container className="grid grid-cols-[auto_1fr_auto] items-center gap-6">
+      <Container className="grid grid-cols-[auto_1fr_auto] items-center gap-6 lg:max-w-[1500px]">
         <div className="flex justify-start">
           <Logo />
         </div>
@@ -53,10 +53,10 @@ export default function Navbar() {
         <div className="flex items-center justify-end gap-3">
           <div className="hidden lg:block">
             <Button
-              href={whatsappLink(`Bonjour, je souhaite réserver ${SITE.name} 🎤🚐`)}
+              href={whatsappLink(`Bonjour, je souhaite réserver ${SITE.name}`)}
               external
-              icon={<WhatsAppIcon className="h-4 w-4" />}
-              className="!px-6 !py-2.5 !text-xs"
+              icon={<CalendarIcon className="h-4 w-4" />}
+              className="nav-booking !px-6 !py-2.5 !text-xs"
             >
               Réserver maintenant
             </Button>
