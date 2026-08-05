@@ -28,13 +28,17 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className={`glass fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "py-2" : "py-4"}`}>
-      <Container className="grid grid-cols-3 items-center">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ${
+        scrolled ? "border-or/20 bg-noir/75 py-2.5 shadow-[0_10px_40px_rgba(5,6,26,0.28)] backdrop-blur-xl" : "border-blanc/10 bg-noir/20 py-3.5 backdrop-blur-md"
+      }`}
+    >
+      <Container className="grid grid-cols-[auto_1fr_auto] items-center gap-6">
         <div className="flex justify-start">
           <Logo />
         </div>
 
-        <nav className="hidden items-center justify-center gap-8 lg:flex">
+        <nav className="hidden items-center justify-center gap-8 md:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
