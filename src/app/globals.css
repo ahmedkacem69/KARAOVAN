@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05061a;
+  --foreground: #f7f5ef;
+}
+
+@theme inline {
+  --color-noir: #05061a;
+  --color-noir-soft: #0a0d28;
+  --color-noir-card: #0d1130;
+
+  /*
+    IDENTITÉ VISUELLE — ces 4 tokens (--color-or / or-clair / or-fonce / violet)
+    sont utilisés PARTOUT dans le site (boutons, bordures, icônes, titres,
+    glows...). Pour changer de direction artistique, il suffit de changer
+    les valeurs ci-dessous — aucun composant n'a besoin d'être modifié.
+    Les thèmes précédents sont conservés en commentaire pour un retour
+    en arrière instantané.
+  */
+
+  /* --- THÈME ACTUEL : cyan/bleu ciel néon + violet (d'après hero-kaeaovan.PNG) --- */
+  --color-or: #1fd9fa; /* cyan néon — couleur d'accent principale (icônes, bordures, glow) */
+  --color-or-fonce: #0c6dfc; /* bleu — 1er ton du dégradé (boutons, texte en dégradé) */
+  --color-or-clair: #8524fa; /* violet — 2e ton du dégradé */
+  --color-violet: #d120fb; /* violet-magenta — accent secondaire, à utiliser avec parcimonie */
+
+  /* --- THÈME PRÉCÉDENT : néon rose/fuchsia (décommenter pour revenir) ---
+  --color-or: #ff2d9c;
+  --color-or-clair: #ff9fd1;
+  --color-or-fonce: #9a1264;
+  --color-violet: #9d4edd;
+  --- fin thème rose --- */
+
+  /* --- THÈME ORIGINAL : noir & or (décommenter pour revenir) ---
+  --color-or: #c9a44c;
+  --color-or-clair: #e8d38a;
+  --color-or-fonce: #8a6e2f;
+  --color-violet: #8a6e2f;
+  --- fin thème or --- */
+
+  --color-blanc: #f7f5ef;
+  --color-blanc-soft: #d8d5cb;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-playfair);
+  /* Typo des grands titres (H1 + titres de section) : sans-serif épaisse et impactante. */
+  --font-heading: var(--font-unbounded);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-neon-pulse: neon-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes neon-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(31, 217, 250, 0.55));
+  }
+  50% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 14px rgba(31, 217, 250, 0.85));
+  }
+}
+
+/*
+  Entrée de contenu en CSS pur (pas de framer-motion / pas de JS requis).
+  L'opacité reste toujours à 1 : seule la position (translateY) anime,
+  donc le contenu est visible dès le premier rendu, même si le
+  JavaScript n'a pas encore chargé ou échoue.
+*/
+@keyframes rise-in {
+  from {
+    transform: translateY(20px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-neon-pulse {
+    animation: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-noir);
+  color: var(--color-blanc);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-or);
+  color: var(--color-noir);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-noir);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-or-fonce), var(--color-or));
+  border-radius: 999px;
+}
+
+.text-gradient-accent {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-or-fonce),
+    var(--color-or),
+    var(--color-or-clair)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/*
+  Dégradé dédié au titre du Hero : cyan → bleu → violet → rose, sur 100%
+  (pas 200% comme .text-gradient-accent) pour que les 4 tons soient
+  intégralement visibles dans le texte, sans que la partie rose ne soit
+  poussée hors champ.
+*/
+.hero-title-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-or) 0%,
+    var(--color-or-fonce) 28%,
+    var(--color-or-clair) 55%,
+    var(--color-violet) 80%,
+    var(--color-violet) 100%
+  );
+  background-size: 100% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-title-glow {
+  text-shadow:
+    0 0 20px rgba(31, 217, 250, 0.55),
+    0 0 40px rgba(133, 36, 250, 0.5),
+    0 0 64px rgba(209, 32, 251, 0.45),
+    0 0 90px rgba(209, 32, 251, 0.25);
+}
+
+.hero-title-underline {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-or) 0%,
+    var(--color-or-fonce) 35%,
+    var(--color-or-clair) 65%,
+    var(--color-violet) 100%
+  );
+  box-shadow:
+    0 0 14px rgba(31, 217, 250, 0.5),
+    0 0 22px rgba(209, 32, 251, 0.4);
+}
+
+/* Survol premium en CSS natif pur (aucune dépendance JS/React) : utilisé par tous les boutons. */
+.btn-premium-hover {
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.btn-premium-hover:hover {
+  transform: scale(1.03) translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.btn-premium-hover:active {
+  transform: scale(0.97);
+}
+
+/* Effet néon discret sur un mot ou un élément important : à utiliser avec parcimonie. */
+.text-glow {
+  text-shadow:
+    0 0 16px rgba(31, 217, 250, 0.55),
+    0 0 32px rgba(31, 217, 250, 0.25);
+}
+
+/* Halo lumineux pour bouton/carte mis en avant : à réserver aux éléments clés. */
+.glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 8px 28px -6px rgba(31, 217, 250, 0.6),
+    0 0 34px rgba(31, 217, 250, 0.38),
+    0 0 64px rgba(133, 36, 250, 0.28);
+  transition: box-shadow 0.25s ease;
+}
+
+.glow-ring:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.24),
+    0 10px 34px -6px rgba(31, 217, 250, 0.75),
+    0 0 44px rgba(31, 217, 250, 0.5),
+    0 0 80px rgba(133, 36, 250, 0.38);
+}
+
+/* Séparateur lumineux fin, pour ponctuer une section sans surcharger. */
+.neon-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(31, 217, 250, 0.6),
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(31, 217, 250, 0.5);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(31, 217, 250, 0.18);
+}
