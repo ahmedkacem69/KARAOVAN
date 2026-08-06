@@ -283,10 +283,6 @@ body {
   box-shadow: 0 0 18px rgba(31, 217, 250, 0.24), 0 0 32px rgba(133, 36, 250, 0.16);
 }
 
-.hero-slogan {
-  text-shadow: 0 0 18px rgba(31, 217, 250, 0.22);
-}
-
 @media (max-width: 767px) {
   .hero-image-fade {
     background: linear-gradient(180deg, rgba(5, 6, 26, 0.82) 0%, rgba(5, 6, 26, 0.62) 45%, var(--color-noir) 90%);
