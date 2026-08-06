@@ -97,6 +97,40 @@ export function MusicIcon(props: IconProps) {
   );
 }
 
+export function ArrowRightIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+export function CalendarIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="4" y="5" width="16" height="15" rx="2" />
+      <path d="M8 3v4M16 3v4M4 10h16" />
+      <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function WaveformIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M5 10v4M8 7v10M11 4v16M14 7v10M17 9v6M20 11v2" />
+    </svg>
+  );
+}
+
+export function EiffelIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M6 21h12M8 21l4-17 4 17M9.5 15h5M10.5 11h3M11.2 8h1.6M7.5 18h9M12 4V2" />
+    </svg>
+  );
+}
+
 export function ClockIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>

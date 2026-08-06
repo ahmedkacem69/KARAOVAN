@@ -1,121 +1,121 @@
 import Image from "next/image";
 import Button from "./ui/Button";
-import { PlayIcon, SparkleIcon, WhatsAppIcon } from "./ui/icons";
-import { HERO, SITE, whatsappLink } from "@/lib/data";
+import {
+  ArrowRightIcon,
+  EiffelIcon,
+  MicIcon,
+  MusicIcon,
+  PlayIcon,
+  StarIcon,
+  UsersIcon,
+  WaveformIcon,
+} from "./ui/icons";
+import { HERO } from "@/lib/data";
 
-/**
- * public/images/hero-clean.jpg sert UNIQUEMENT de référence visuelle (van,
- * Tour Eiffel, lumières, notes de musique) — aucun texte, logo, bouton ou
- * menu n'y est peint. Tout le contenu du hero est du vrai HTML.
- *
- * Colonne de texte : ~45% de large, marge gauche ~6vw, contrainte à une
- * largeur max de 650px (titre) / 560px (texte), pour ne jamais empiéter
- * sur le panneau image ancré à droite (qui ne devient visible qu'à partir
- * de ~58% de la largeur de l'écran, avec une marge de sécurité).
- */
+const heroFeatures = [
+  { label: "Karaoké\nhaute qualité", icon: MicIcon },
+  { label: "Ambiance\nVIP", icon: StarIcon },
+  { label: "Tour\nde Paris", icon: EiffelIcon },
+  { label: "Jusqu'à\n6 personnes", icon: UsersIcon },
+];
+
 export default function Hero() {
   return (
-    <section id="accueil" className="relative flex min-h-[820px] h-screen items-center bg-noir">
-      {/* Halo d'ambiance générale : cyan + violet, discret, derrière tout le reste */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_45%,rgba(31,217,250,0.14),transparent_55%),radial-gradient(ellipse_at_78%_65%,rgba(133,36,250,0.12),transparent_55%)]" />
-      </div>
+    <section
+      id="accueil"
+      className="hero-shell relative isolate flex min-h-screen flex-col justify-between overflow-hidden pt-24 sm:min-h-screen lg:min-h-screen lg:pt-16"
+    >
+      <div className="absolute inset-0 -z-20 bg-noir" />
+      <div className="hero-atmosphere absolute inset-0 -z-10" aria-hidden="true" />
 
-      {/* CALQUE 1 — image, z-index 1, cadrage/taille/position du van inchangés */}
-      <div className="absolute inset-y-0 right-0 z-[1] w-full overflow-hidden sm:w-[79%] lg:w-[65%]">
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
         <Image
           src="/images/hero-clean.jpg"
           alt="Van Karao'van roulant de nuit devant la Tour Eiffel, ambiance néon cyan et violette"
           fill
           priority
-          sizes="(min-width: 640px) 61vw, 100vw"
-          className="object-contain"
-          style={{ objectPosition: "center center", transform: "translateY(-40px)" }}
+          sizes="(min-width: 1024px) 72vw, 100vw"
+          className="object-cover object-[72%_center] lg:object-[right_center]"
         />
       </div>
+      <div className="hidden" aria-hidden="true" />
+      <div className="hidden" aria-hidden="true" />
 
-      {/*
-        CALQUE 2 — overlay dégradé bleu nuit, opaque à gauche puis transparent,
-        au-dessus de l'image mais sous le texte. Pas de mask-image : un simple
-        calque avec background en dégradé, garanti fiable dans tous les
-        navigateurs. Couvre 100% du Hero (pas seulement la zone de l'image),
-        donc les % du dégradé correspondent exactement à la largeur réelle du
-        Hero, comme demandé.
-      */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[2]"
-        style={{
-          background:
-            "linear-gradient(90deg, #07132f 0%, #07132f 25%, rgba(7,19,47,0.98) 35%, rgba(7,19,47,0.92) 43%, rgba(7,19,47,0.70) 51%, rgba(7,19,47,0.35) 60%, rgba(7,19,47,0.08) 70%, transparent 78%)",
-        }}
-      />
+      <div className="hero-content relative z-10 mx-auto flex w-full max-w-none flex-col gap-10 px-6 pb-20 sm:px-8 lg:flex-row lg:items-center lg:gap-6 lg:px-16 lg:pb-24 md:invisible">
+        <div className="flex w-full max-w-2xl flex-col items-start lg:w-[54%]">
+          <span className="hero-kicker animate-rise inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-blanc sm:text-xs">
+            <WaveformIcon className="h-4 w-4 text-or" aria-hidden="true" />
+            {HERO.kicker}
+          </span>
 
-      {/* Voile mobile uniquement : renforcement pour petits écrans, même z-index que le calque 2 */}
-      <div className="absolute inset-0 z-[2] bg-noir/68 sm:hidden" />
+          <h1
+            className="animate-rise mt-6 max-w-[720px] font-sans text-[2.5rem] font-extrabold leading-[1.03] tracking-[-0.06em] text-blanc sm:text-6xl lg:text-[clamp(3.25rem,4.8vw,4.85rem)]"
+            style={{ animationDelay: "0.08s" }}
+          >
+            <span className="block">{HERO.titleLine1}</span>
+            <span className="hero-title-gradient hero-title-glow block">{HERO.titleLine2}</span>
+          </h1>
 
-      {/* Vignette basse uniquement : plus d'assombrissement en haut, la Tour Eiffel reste visible jusqu'au sommet */}
-      <div className="absolute inset-0 z-[2] bg-gradient-to-t from-noir via-transparent to-transparent" />
+          <span
+            className="hero-title-underline animate-rise mt-4 block h-1 w-40 rounded-full sm:w-56"
+            style={{ animationDelay: "0.14s" }}
+            aria-hidden="true"
+          />
 
-      {/* CALQUE 3 — texte, boutons, badges, z-index 10 */}
-      <div className="relative z-10 flex w-full flex-col items-start gap-6 px-6 sm:w-[62%] sm:px-0 sm:ml-[5vw] lg:w-[50%] lg:ml-[6vw]">
-        <span className="animate-rise glass flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-or">
-          <SparkleIcon className="h-4 w-4" />
-          {HERO.kicker}
-        </span>
+          <p
+            className="animate-rise mt-6 max-w-[620px] text-sm leading-relaxed text-blanc-soft sm:text-base lg:text-xl"
+            style={{ animationDelay: "0.2s" }}
+          >
+            {HERO.subtitle}
+          </p>
 
-        <h1
-          style={{ animationDelay: "0.08s" }}
-          className="animate-rise max-w-[720px] font-heading text-4xl font-black leading-[0.98] tracking-tight sm:text-5xl lg:text-[58px]"
-        >
-          <span className="block whitespace-nowrap text-blanc">{HERO.titleLine1}</span>
-          <span className="hero-title-gradient hero-title-glow block whitespace-nowrap">{HERO.titleLine2}</span>
-        </h1>
-
-        <span
-          className="hero-title-underline animate-rise block h-[3px] w-36 rounded-full sm:w-44"
-          style={{ animationDelay: "0.14s" }}
-        />
-
-        <p
-          style={{ animationDelay: "0.18s" }}
-          className="animate-rise max-w-[560px] text-[17px] leading-relaxed text-blanc-soft/90 sm:text-[19px]"
-        >
-          {HERO.subtitle}
-        </p>
-
-        <div style={{ animationDelay: "0.26s" }} className="animate-rise flex flex-wrap items-center gap-3">
-          {HERO.badges.map((badge) => (
-            <span
-              key={badge}
-              className="glass rounded-full px-4 py-2 text-xs font-medium tracking-wide text-blanc-soft"
-            >
-              {badge}
-            </span>
-          ))}
-        </div>
-
-        <div style={{ animationDelay: "0.34s" }} className="animate-rise flex flex-wrap items-start gap-4">
-          <div className="flex flex-col items-start gap-1.5">
-            <Button
-              href={whatsappLink(`Bonjour, je souhaite réserver ${SITE.name} 🎤🚐`)}
-              external
-              icon={<WhatsAppIcon className="h-4 w-4" />}
-              className="!px-9 !py-4 !text-base"
-            >
-              Réserver maintenant
-            </Button>
-            <p
-              className="pl-1 text-[12px] text-blanc/65"
-              style={{ textShadow: "0 1px 6px rgba(5,6,26,0.8)" }}
-            >
-              Dès 30 € / personne
-            </p>
+          <div
+            className="animate-rise mt-8 flex w-full max-w-2xl items-start justify-between gap-3 sm:gap-5 lg:gap-7"
+            style={{ animationDelay: "0.26s" }}
+            aria-label="Les points forts de Karao'van"
+          >
+            {heroFeatures.map(({ label, icon: Icon }) => (
+              <div key={label} className="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
+                <span className="hero-feature-icon flex size-14 items-center justify-center rounded-full border-2 text-or sm:size-[68px] lg:size-[76px]">
+                  <Icon className="h-7 w-7" aria-hidden="true" />
+                </span>
+                <span className="whitespace-pre-line text-[10px] font-semibold leading-tight text-blanc sm:text-xs lg:text-base">
+                  {label}
+                </span>
+              </div>
+            ))}
           </div>
 
-          <Button href="#galerie" variant="outline" icon={<PlayIcon className="h-4 w-4" />} className="!py-4">
-            Voir la vidéo
-          </Button>
+          <div
+            className="animate-rise mt-8 flex flex-wrap items-center gap-4"
+            style={{ animationDelay: "0.34s" }}
+          >
+            <Button
+              href="#concept"
+              icon={<MusicIcon className="h-5 w-5" aria-hidden="true" />}
+              trailingIcon={<ArrowRightIcon className="h-5 w-5" aria-hidden="true" />}
+              className="min-w-[260px] !px-8 !py-4 !text-sm sm:min-w-[375px] sm:!px-10 sm:!py-5 sm:!text-lg"
+            >
+              Découvrir le concept
+            </Button>
+            <Button href="#galerie" variant="outline" icon={<PlayIcon className="h-5 w-5" aria-hidden="true" />} className="min-w-[220px] !px-6 !py-4 !text-sm sm:!py-5 sm:!text-lg">
+              Voir la vidéo
+            </Button>
+          </div>
         </div>
+      </div>
+
+      <div className="hero-tagline relative z-10 mx-auto mb-8 flex w-full max-w-5xl items-center justify-center gap-4 px-6 text-center sm:mb-10 sm:gap-8 lg:absolute lg:inset-x-0 lg:bottom-6 lg:mb-0 md:invisible" aria-label="Chantez, riez, profitez">
+        <span className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-or/80 sm:block" />
+        <div>
+          <p className="font-heading text-xs font-bold uppercase tracking-[0.3em] text-blanc sm:text-sm">
+            Chantez <span className="text-or">•</span> Riez <span className="text-or">•</span> Profitez
+          </p>
+          <p className="mt-3 text-[10px] uppercase tracking-[0.25em] text-or sm:text-xs">
+            Paris comme vous ne l&apos;avez jamais vécu
+          </p>
+        </div>
+        <span className="hidden h-px flex-1 bg-gradient-to-l from-transparent to-or/80 sm:block" />
       </div>
     </section>
   );

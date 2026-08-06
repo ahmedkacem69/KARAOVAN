@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import Container from "./ui/Container";
 import Button from "./ui/Button";
 import Logo from "./ui/Logo";
-import { CloseIcon, MenuIcon, WhatsAppIcon } from "./ui/icons";
+import { CalendarIcon, CloseIcon, MenuIcon, WhatsAppIcon } from "./ui/icons";
 import { NAV_LINKS, SITE, whatsappLink } from "@/lib/data";
 
 export default function Navbar() {
@@ -28,13 +28,17 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className={`glass fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "py-2" : "py-4"}`}>
-      <Container className="grid grid-cols-3 items-center">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 md:invisible ${
+        scrolled ? "border-or/20 bg-noir/75 py-2 shadow-[0_10px_40px_rgba(5,6,26,0.28)] backdrop-blur-xl" : "border-blanc/10 bg-noir/20 py-2.5 backdrop-blur-md"
+      }`}
+    >
+      <Container className="grid grid-cols-[auto_1fr_auto] items-center gap-6 lg:grid-cols-[300px_1fr_300px] lg:max-w-none lg:px-12">
         <div className="flex justify-start">
           <Logo />
         </div>
 
-        <nav className="hidden items-center justify-center gap-8 lg:flex">
+        <nav className="hidden items-center justify-center gap-8 md:flex lg:gap-10">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -49,10 +53,10 @@ export default function Navbar() {
         <div className="flex items-center justify-end gap-3">
           <div className="hidden lg:block">
             <Button
-              href={whatsappLink(`Bonjour, je souhaite réserver ${SITE.name} 🎤🚐`)}
+              href={whatsappLink(`Bonjour, je souhaite réserver ${SITE.name}`)}
               external
-              icon={<WhatsAppIcon className="h-4 w-4" />}
-              className="!px-6 !py-2.5 !text-xs"
+              icon={<CalendarIcon className="h-4 w-4" />}
+              className="nav-booking min-w-[250px] !px-6 !py-3 !text-sm lg:min-w-[300px] lg:!py-4 lg:!text-base"
             >
               Réserver maintenant
             </Button>

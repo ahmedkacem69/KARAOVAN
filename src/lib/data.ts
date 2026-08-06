@@ -21,7 +21,7 @@ export const NAV_LINKS = [
 ];
 
 export const HERO = {
-  kicker: "Karaoké VIP ambulant · Départ Arc de Triomphe",
+  kicker: "Karaoké VIP ambulant à Paris",
   titleLine1: "Vivez le karaoké",
   titleLine2: "comme jamais vécu.",
   subtitle:

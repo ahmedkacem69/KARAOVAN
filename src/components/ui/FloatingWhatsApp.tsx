@@ -11,7 +11,7 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Réserver Karao'van sur WhatsApp"
-      className="glass fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full text-or shadow-[0_10px_35px_-10px_rgba(31,217,250,0.6)] sm:bottom-8 sm:right-8"
+      className="glass fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center text-or shadow-[0_10px_35px_-10px_rgba(31,217,250,0.6)] opacity-100 md:invisible sm:bottom-8 sm:right-8"
       whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.94 }}
     >
