@@ -35,8 +35,8 @@ export default function Hero() {
           fill
           priority
           sizes="(min-width: 1024px) 76vw, 100vw"
-          className="object-cover object-[66%_center] lg:object-[right_center]"
-          style={{ transform: "translateX(20%) scale(1.1)", transformOrigin: "right center" }}
+          className="object-cover object-[72%_center] lg:object-[right_center]"
+          style={{ transform: "scale(1.1)", transformOrigin: "right center" }}
         />
       </div>
       <div className="hero-image-fade absolute inset-0 -z-10" aria-hidden="true" />
