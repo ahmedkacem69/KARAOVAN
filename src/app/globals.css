@@ -256,7 +256,7 @@ body {
 }
 
 .hero-image-fade {
-  background: linear-gradient(90deg, var(--color-noir) 0%, rgba(5, 6, 26, 0.94) 27%, rgba(5, 6, 26, 0.45) 52%, transparent 76%);
+  background: linear-gradient(90deg, var(--color-noir) 0%, rgba(5, 6, 26, 1) 44%, rgba(5, 6, 26, 0.9) 59%, rgba(5, 6, 26, 0.3) 76%, transparent 90%);
 }
 
 .hero-bottom-fade {
@@ -281,6 +281,23 @@ body {
   border-color: rgba(31, 217, 250, 0.7);
   background: rgba(5, 6, 26, 0.38);
   box-shadow: 0 0 18px rgba(31, 217, 250, 0.24), 0 0 32px rgba(133, 36, 250, 0.16);
+}
+
+@media (min-width: 768px) and (max-height: 720px) {
+  .hero-shell {
+    height: calc(100svh - 5rem);
+    min-height: 0;
+  }
+
+  .hero-content {
+    width: 122%;
+    transform: scale(0.82);
+    transform-origin: left center;
+  }
+
+  .hero-tagline {
+    bottom: 0.75rem;
+  }
 }
 
 @media (max-width: 767px) {
