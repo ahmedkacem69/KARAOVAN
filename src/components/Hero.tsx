@@ -26,22 +26,22 @@ export default function Hero() {
       className="hero-shell relative isolate flex min-h-screen flex-col justify-between overflow-hidden pt-24 sm:min-h-screen lg:min-h-screen lg:pt-16"
     >
       <div className="absolute inset-0 -z-20 bg-noir" />
-      <div className="hidden" aria-hidden="true" />
+      <div className="hero-atmosphere absolute inset-0 -z-10" aria-hidden="true" />
 
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         <Image
-          src="/images/hero-kaeaovan.PNG"
-          alt="Karao'van — expérience karaoké VIP à Paris"
+          src="/images/hero-clean.jpg"
+          alt="Van Karao'van roulant de nuit devant la Tour Eiffel, ambiance néon cyan et violette"
           fill
           priority
-          sizes="100vw"
-          className="object-fill"
+          sizes="(min-width: 1024px) 72vw, 100vw"
+          className="object-cover object-[72%_center] lg:object-[right_center]"
         />
       </div>
       <div className="hidden" aria-hidden="true" />
       <div className="hidden" aria-hidden="true" />
 
-      <div className="hero-content relative z-10 mx-auto flex w-full max-w-none flex-col gap-10 px-6 pb-20 opacity-0 sm:px-8 lg:flex-row lg:items-center lg:gap-6 lg:px-16 lg:pb-24">
+      <div className="hero-content relative z-10 mx-auto flex w-full max-w-none flex-col gap-10 px-6 pb-20 sm:px-8 lg:flex-row lg:items-center lg:gap-6 lg:px-16 lg:pb-24 md:invisible">
         <div className="flex w-full max-w-2xl flex-col items-start lg:w-[54%]">
           <span className="hero-kicker animate-rise inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-blanc sm:text-xs">
             <WaveformIcon className="h-4 w-4 text-or" aria-hidden="true" />
@@ -105,7 +105,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero-tagline relative z-10 mx-auto mb-8 flex w-full max-w-5xl items-center justify-center gap-4 px-6 text-center sm:mb-10 sm:gap-8 lg:absolute lg:inset-x-0 lg:bottom-6 lg:mb-0" aria-label="Chantez, riez, profitez">
+      <div className="hero-tagline relative z-10 mx-auto mb-8 flex w-full max-w-5xl items-center justify-center gap-4 px-6 text-center sm:mb-10 sm:gap-8 lg:absolute lg:inset-x-0 lg:bottom-6 lg:mb-0 md:invisible" aria-label="Chantez, riez, profitez">
         <span className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-or/80 sm:block" />
         <div>
           <p className="font-heading text-xs font-bold uppercase tracking-[0.3em] text-blanc sm:text-sm">
