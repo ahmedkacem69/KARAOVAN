@@ -256,7 +256,7 @@ body {
 }
 
 .hero-image-fade {
-  background: linear-gradient(90deg, var(--color-noir) 0%, rgba(5, 6, 26, 1) 44%, rgba(5, 6, 26, 0.9) 59%, rgba(5, 6, 26, 0.3) 76%, transparent 90%);
+  background: linear-gradient(90deg, var(--color-noir) 0%, rgba(5, 6, 26, 0.96) 34%, rgba(5, 6, 26, 0.62) 52%, rgba(5, 6, 26, 0.12) 70%, transparent 84%);
 }
 
 .hero-bottom-fade {

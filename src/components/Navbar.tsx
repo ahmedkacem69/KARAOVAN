@@ -30,15 +30,15 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ${
-        scrolled ? "border-or/20 bg-noir/75 py-2.5 shadow-[0_10px_40px_rgba(5,6,26,0.28)] backdrop-blur-xl" : "border-blanc/10 bg-noir/20 py-3.5 backdrop-blur-md"
+        scrolled ? "border-or/20 bg-noir/75 py-2 shadow-[0_10px_40px_rgba(5,6,26,0.28)] backdrop-blur-xl" : "border-blanc/10 bg-noir/20 py-2.5 backdrop-blur-md"
       }`}
     >
-      <Container className="grid grid-cols-[auto_1fr_auto] items-center gap-6 lg:max-w-[1500px]">
+      <Container className="grid grid-cols-[auto_1fr_auto] items-center gap-6 lg:grid-cols-[300px_1fr_300px] lg:max-w-none lg:px-12">
         <div className="flex justify-start">
           <Logo />
         </div>
 
-        <nav className="hidden items-center justify-center gap-8 md:flex">
+        <nav className="hidden items-center justify-center gap-8 md:flex lg:gap-10">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -56,7 +56,7 @@ export default function Navbar() {
               href={whatsappLink(`Bonjour, je souhaite réserver ${SITE.name}`)}
               external
               icon={<CalendarIcon className="h-4 w-4" />}
-              className="nav-booking !px-6 !py-2.5 !text-xs"
+              className="nav-booking min-w-[250px] !px-6 !py-3 !text-sm lg:min-w-[300px] lg:!py-4 lg:!text-base"
             >
               Réserver maintenant
             </Button>
